@@ -39,7 +39,7 @@ public class AlumnoRepository {
     public Optional<Alumno> buscarPorNombre(String nombre) {
         try (Session session = sessionFactory.openSession()) {
             return session.createQuery(
-                            "FROM Alumno a WHERE a.nombre = :nombre", Alumno.class)
+                            "FROM Alumno a WHERE lower(a.nombre) = lower(:nombre)", Alumno.class)
                     .setParameter("nombre", nombre)
                     .uniqueResultOptional();
         }
